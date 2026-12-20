@@ -16,3 +16,5 @@
 =net-misc/yt-dlp-9999 **
 # required by showem (argument)
 =app-portage/showem-1.0.6 ~amd64
+# required by >=dev-libs/libjodycode-4.2 (argument)
+=dev-libs/libjodycode-4.3.1 ~amd64
