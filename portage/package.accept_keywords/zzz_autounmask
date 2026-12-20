@@ -18,3 +18,5 @@
 =app-portage/showem-1.0.6 ~amd64
 # required by >=dev-libs/libjodycode-4.2 (argument)
 =dev-libs/libjodycode-4.3.1 ~amd64
+# required by <=sys-kernel/kernel-cleaner-9999::stuff (argument)
+=sys-kernel/kernel-cleaner-2.6.4-r1 ~amd64
