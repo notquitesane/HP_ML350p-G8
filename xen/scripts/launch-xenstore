@@ -46,7 +46,7 @@ timeout_xenstore () {
 
 test_xenstore && exit 0
 
-test -f /etc/sysconfig/xencommons && . /etc/sysconfig/xencommons
+test -f /etc/default/xencommons && . /etc/default/xencommons
 
 [ "$XENSTORETYPE" = "" ] && XENSTORETYPE=daemon
 
