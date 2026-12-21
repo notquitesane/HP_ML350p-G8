@@ -23,7 +23,7 @@ macro index,pager,attach,compose \cb "\
 "call urlview to extract URLs out of a message"
 
 # Show documentation when pressing F1
-macro generic,pager <F1> "<shell-escape> less /usr/share/doc/mutt-2.3.2/manual.txt<Enter>" "show Mutt documentation"
+macro generic,pager <F1> "<shell-escape> less /usr/share/doc/mutt-2.4.3/manual.txt<Enter>" "show Mutt documentation"
 
 # show the incoming mailboxes list (just like "mutt -y") and back when pressing "y"
 # note: these macros have been subsumed by the <browse-mailboxes> function.
@@ -75,13 +75,13 @@ mime_lookup application/octet-stream
 ## text/x-vcard and application/pgp parts. (PGP parts are already known
 ## to mutt, and can be searched for with ~g, ~G, and ~k.)
 ##
-## I've added x-pkcs7 to this, since it functions (for S/MIME)
+## I've added pkcs7 to this, since it functions (for S/MIME)
 ## analogously to PGP signature attachments. S/MIME isn't supported
 ## in a stock mutt build, but we can still treat it specially here.
 ##
 attachments   +A */.*
 attachments   -A text/x-vcard application/pgp.*
-attachments   -A application/x-pkcs7-.*
+attachments   -A application/pkcs7-.*
 
 ## Discount all MIME parts with an "inline" disposition, unless they're
 ## text/plain. (Why inline a text/plain part unless it's external to the
@@ -5396,7 +5396,7 @@ attachments   -I message/external-body
 # 
 # 
 # This format string specifies a command which is used to decrypt
-# application/x-pkcs7-mime attachments.
+# application/pkcs7-mime attachments.
 # 
 # The OpenSSL command formats have their own set of printf(3)-like sequences
 # similar to PGP's:
@@ -5666,7 +5666,7 @@ attachments   -I message/external-body
 # 
 # 
 # This command is used to created S/MIME signatures of type
-# application/x-pkcs7-signature, which can only be handled by mail
+# application/pkcs7-signature, which can only be handled by mail
 # clients supporting the S/MIME extension.
 # 
 # This is a format string, see the $smime_decrypt_command command for
@@ -5708,7 +5708,7 @@ attachments   -I message/external-body
 # 
 # 
 # This command is used to verify S/MIME signatures of type
-# application/x-pkcs7-mime.
+# application/pkcs7-mime.
 # 
 # This is a format string, see the $smime_decrypt_command command for
 # possible printf(3)-like sequences.
@@ -6469,9 +6469,26 @@ attachments   -I message/external-body
 # 
 # 
 # This variable allows you to specify where Mutt will place its
-# temporary files needed for displaying and composing messages.  If
+# temporary files needed for displaying messages.  If
 # this variable is not set, the environment variable $TMPDIR is
 # used.  If $TMPDIR is not set then ``/tmp'' is used.
+# 
+# 
+# set tmpdraftdir=""
+#
+# Name: tmpdraftdir
+# Type: path
+# Default: ""
+# 
+# 
+# This variable allows you to specify where Mutt will place its
+# temporary files when composing messages.  If this variable is not set,
+# the environment variable $TMPDIR is used.  If $TMPDIR
+# is not set then ``/var/tmp'' is used.
+# 
+# It's suggested that this be set to a directory whose contents
+# won't be removed during an unanticipated reboot, so that the files
+# will survive a crash or other unplanned computer shutdown.
 # 
 # 
 # set to_chars=" +TCFL"
@@ -6710,7 +6727,7 @@ attachments   -I message/external-body
 # Controls whether Mutt will ask you to press a key after an external command
 # has been invoked by these functions: <shell-escape>,
 # <pipe-message>, <pipe-entry>, <print-message>,
-# and <print-entry> commands.
+# <print-entry>, and <filter-entry> commands.
 # 
 # It is also used when viewing attachments with ``auto_view'', provided
 # that the corresponding mailcap entry has a needsterminal flag,

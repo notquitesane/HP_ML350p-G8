@@ -22,7 +22,7 @@ set index_format="%4C %Z %{%b %d} %-16.16L  %s"
 # see https://marc.info/?l=mutt-dev&m=158347284923517&w=2
 attachments   +A */.*
 attachments   -A text/x-vcard application/pgp.*
-attachments   -A application/x-pkcs7-.*
+attachments   -A application/pkcs7-.*
 attachments   +I text/plain
 attachments   -A message/external-body
 attachments   -I message/external-body
