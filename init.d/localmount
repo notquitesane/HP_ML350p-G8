@@ -14,7 +14,7 @@ description="Mounts disks and swap according to /etc/fstab."
 depend()
 {
 	need fsck root
-	use lvm modules
+	use lvm modules dmcrypt
 	after clock lvm modules
 	keyword -docker -podman -jail -lxc -prefix -systemd-nspawn -vserver -wsl
 }
@@ -80,8 +80,6 @@ stop()
 	# Flush all pending disk writes now
 	sync
 
-	. "$RC_LIBEXECDIR"/sh/rc-mount.sh
-
 	if [ "$RC_UNAME" = Linux ] && [ -d /sys/fs/aufs ] ; then
 		#if / is aufs we remount it noxino during shutdown
 		if mountinfo -q -f '^aufs$' / ; then
@@ -112,7 +110,7 @@ stop()
 	# Umount loop devices
 	einfo "Unmounting loop devices"
 	eindent
-	do_unmount "umount -d" --skip-point-regex "$no_umounts_r" \
+	do_unmount -d -- --skip-point-regex "$no_umounts_r" \
 		--node-regex "^/dev/loop"
 	eoutdent
 
@@ -125,7 +123,7 @@ stop()
 		fs="$fs${fs:+|}$x"
 	done
 	[ -n "$fs" ] && fs="^($fs)$"
-	do_unmount umount --skip-point-regex "$no_umounts_r" \
+	do_unmount -- --skip-point-regex "$no_umounts_r" \
 		"${fs:+--skip-fstype-regex}" $fs --nonetdev
 	eoutdent
 

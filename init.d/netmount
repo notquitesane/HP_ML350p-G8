@@ -15,8 +15,8 @@ depend()
 {
 	local opts mywant=""
 	for opts in $(fstabinfo -o -t nfs,nfs4); do
-		case $opts in
-			noauto) ;;
+		case ,$opts, in
+			*,noauto,*) ;;
 			*) mywant="$mywant nfsclient"; break ;;
 		esac
 	done
@@ -64,7 +64,6 @@ stop()
 	local x= fs=
 
 	ebegin "Unmounting network filesystems"
-	. "$RC_LIBEXECDIR"/sh/rc-mount.sh
 
 	for x in $net_fs_list $extra_net_fs_list; do
 		fs="$fs${fs:+,}$x"
@@ -79,7 +78,7 @@ stop()
 		fs="$fs${fs:+|}$x"
 	done
 	[ -n "$fs" ] && fs="^($fs)$"
-	do_unmount umount ${fs:+--fstype-regex} $fs --netdev
+	do_unmount -- ${fs:+--fstype-regex} $fs --netdev
 	retval=$?
 
 	eoutdent
