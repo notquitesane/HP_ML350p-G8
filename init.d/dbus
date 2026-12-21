@@ -1,13 +1,16 @@
 #!/sbin/openrc-run
-# Copyright 1999-2019 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License, v2 or later
+
+supervisor=supervise-daemon
 
 extra_started_commands="reload"
 
+notify=fd:3
 description="An IPC message bus daemon"
-pidfile="/run/dbus.pid"
 command="/usr/bin/dbus-daemon"
-command_args="--system"
+command_args="--system --print-address=3"
+command_args_foreground="--nofork"
 
 dbus_socket="/run/dbus/system_bus_socket"
 
